@@ -1,0 +1,411 @@
+[
+  {
+    "sku": "CPU-A5",
+    "name": "Aster A5",
+    "category": "cpu",
+    "price": 14000,
+    "stock": 12,
+    "specs": {
+      "socket": "AM5",
+      "tdp_w": 65
+    },
+    "description": "Desktop gaming productivity processor",
+    "source": "demo://catalog/v1/CPU-A5"
+  },
+  {
+    "sku": "CPU-A7",
+    "name": "Aster A7",
+    "category": "cpu",
+    "price": 23500,
+    "stock": 12,
+    "specs": {
+      "socket": "AM5",
+      "tdp_w": 105
+    },
+    "description": "Desktop gaming productivity processor",
+    "source": "demo://catalog/v1/CPU-A7"
+  },
+  {
+    "sku": "CPU-I5",
+    "name": "Ion I5",
+    "category": "cpu",
+    "price": 16500,
+    "stock": 12,
+    "specs": {
+      "socket": "LGA1700",
+      "tdp_w": 125
+    },
+    "description": "Desktop gaming productivity processor",
+    "source": "demo://catalog/v1/CPU-I5"
+  },
+  {
+    "sku": "CPU-I7",
+    "name": "Ion I7",
+    "category": "cpu",
+    "price": 28500,
+    "stock": 12,
+    "specs": {
+      "socket": "LGA1700",
+      "tdp_w": 180
+    },
+    "description": "Desktop gaming productivity processor",
+    "source": "demo://catalog/v1/CPU-I7"
+  },
+  {
+    "sku": "MB-A",
+    "name": "Aster B650",
+    "category": "motherboard",
+    "price": 14000,
+    "stock": 12,
+    "specs": {
+      "socket": "AM5",
+      "memory": "DDR5",
+      "form": "ATX",
+      "ram_slots": 4,
+      "max_ram_gb": 128,
+      "storage": "NVME|SATA",
+      "gpu_slot": "PCIE_X16",
+      "cpu_support": "CPU-A5|CPU-A7"
+    },
+    "description": "Motherboard with verified demo CPU support and expansion slots",
+    "source": "demo://catalog/v1/MB-A"
+  },
+  {
+    "sku": "MB-AM",
+    "name": "Aster B650 Compact",
+    "category": "motherboard",
+    "price": 11500,
+    "stock": 12,
+    "specs": {
+      "socket": "AM5",
+      "memory": "DDR5",
+      "form": "mATX",
+      "ram_slots": 4,
+      "max_ram_gb": 128,
+      "storage": "NVME|SATA",
+      "gpu_slot": "PCIE_X16",
+      "cpu_support": "CPU-A5|CPU-A7"
+    },
+    "description": "Motherboard with verified demo CPU support and expansion slots",
+    "source": "demo://catalog/v1/MB-AM"
+  },
+  {
+    "sku": "MB-I",
+    "name": "Ion B760",
+    "category": "motherboard",
+    "price": 12500,
+    "stock": 12,
+    "specs": {
+      "socket": "LGA1700",
+      "memory": "DDR4",
+      "form": "ATX",
+      "ram_slots": 4,
+      "max_ram_gb": 128,
+      "storage": "NVME|SATA",
+      "gpu_slot": "PCIE_X16",
+      "cpu_support": "CPU-I5|CPU-I7"
+    },
+    "description": "Motherboard with verified demo CPU support and expansion slots",
+    "source": "demo://catalog/v1/MB-I"
+  },
+  {
+    "sku": "MB-I5",
+    "name": "Ion Z790",
+    "category": "motherboard",
+    "price": 21000,
+    "stock": 12,
+    "specs": {
+      "socket": "LGA1700",
+      "memory": "DDR5",
+      "form": "ATX",
+      "ram_slots": 4,
+      "max_ram_gb": 128,
+      "storage": "NVME|SATA",
+      "gpu_slot": "PCIE_X16",
+      "cpu_support": "CPU-I5|CPU-I7"
+    },
+    "description": "Motherboard with verified demo CPU support and expansion slots",
+    "source": "demo://catalog/v1/MB-I5"
+  },
+  {
+    "sku": "RAM-4",
+    "name": "Orbit 16GB DDR4",
+    "category": "ram",
+    "price": 3200,
+    "stock": 12,
+    "specs": {
+      "memory": "DDR4",
+      "capacity_gb": 16,
+      "sticks": 2
+    },
+    "description": "Dual-channel desktop memory kit",
+    "source": "demo://catalog/v1/RAM-4"
+  },
+  {
+    "sku": "RAM-5",
+    "name": "Orbit 32GB DDR5",
+    "category": "ram",
+    "price": 7500,
+    "stock": 12,
+    "specs": {
+      "memory": "DDR5",
+      "capacity_gb": 32,
+      "sticks": 2
+    },
+    "description": "Dual-channel desktop memory kit",
+    "source": "demo://catalog/v1/RAM-5"
+  },
+  {
+    "sku": "RAM-5L",
+    "name": "Orbit 16GB DDR5",
+    "category": "ram",
+    "price": 4600,
+    "stock": 12,
+    "specs": {
+      "memory": "DDR5",
+      "capacity_gb": 16,
+      "sticks": 2
+    },
+    "description": "Dual-channel desktop memory kit",
+    "source": "demo://catalog/v1/RAM-5L"
+  },
+  {
+    "sku": "RAM-5H",
+    "name": "Orbit 64GB DDR5",
+    "category": "ram",
+    "price": 16000,
+    "stock": 12,
+    "specs": {
+      "memory": "DDR5",
+      "capacity_gb": 64,
+      "sticks": 2
+    },
+    "description": "Dual-channel desktop memory kit",
+    "source": "demo://catalog/v1/RAM-5H"
+  },
+  {
+    "sku": "GPU-L",
+    "name": "Nova 8GB",
+    "category": "gpu",
+    "price": 22000,
+    "stock": 12,
+    "specs": {
+      "length_mm": 240,
+      "tdp_w": 160,
+      "connector": "8PIN",
+      "slot": "PCIE_X16",
+      "slots": 2
+    },
+    "description": "Dedicated gaming graphics card",
+    "source": "demo://catalog/v1/GPU-L"
+  },
+  {
+    "sku": "GPU-M",
+    "name": "Nova 12GB",
+    "category": "gpu",
+    "price": 36500,
+    "stock": 12,
+    "specs": {
+      "length_mm": 285,
+      "tdp_w": 220,
+      "connector": "8PIN",
+      "slot": "PCIE_X16",
+      "slots": 2
+    },
+    "description": "Dedicated gaming graphics card",
+    "source": "demo://catalog/v1/GPU-M"
+  },
+  {
+    "sku": "GPU-H",
+    "name": "Nova 16GB",
+    "category": "gpu",
+    "price": 62000,
+    "stock": 12,
+    "specs": {
+      "length_mm": 335,
+      "tdp_w": 330,
+      "connector": "12VHPWR",
+      "slot": "PCIE_X16",
+      "slots": 3
+    },
+    "description": "Dedicated gaming graphics card",
+    "source": "demo://catalog/v1/GPU-H"
+  },
+  {
+    "sku": "PSU-450",
+    "name": "Pulse 450W",
+    "category": "psu",
+    "price": 3200,
+    "stock": 12,
+    "specs": {
+      "wattage": 450,
+      "connectors": "8PIN",
+      "form": "ATX",
+      "length_mm": 140
+    },
+    "description": "Desktop power supply",
+    "source": "demo://catalog/v1/PSU-450"
+  },
+  {
+    "sku": "PSU-650",
+    "name": "Pulse 650W",
+    "category": "psu",
+    "price": 5900,
+    "stock": 12,
+    "specs": {
+      "wattage": 650,
+      "connectors": "8PIN",
+      "form": "ATX",
+      "length_mm": 150
+    },
+    "description": "Desktop power supply",
+    "source": "demo://catalog/v1/PSU-650"
+  },
+  {
+    "sku": "PSU-850",
+    "name": "Pulse 850W",
+    "category": "psu",
+    "price": 10500,
+    "stock": 12,
+    "specs": {
+      "wattage": 850,
+      "connectors": "8PIN|12VHPWR",
+      "form": "ATX",
+      "length_mm": 160
+    },
+    "description": "Desktop power supply",
+    "source": "demo://catalog/v1/PSU-850"
+  },
+  {
+    "sku": "CASE-S",
+    "name": "Frame Compact",
+    "category": "case",
+    "price": 3400,
+    "stock": 12,
+    "specs": {
+      "forms": "mATX",
+      "max_gpu_mm": 260,
+      "max_cooler_mm": 145,
+      "gpu_slots": 3,
+      "psu_forms": "ATX",
+      "max_psu_mm": 150
+    },
+    "description": "Airflow desktop enclosure",
+    "source": "demo://catalog/v1/CASE-S"
+  },
+  {
+    "sku": "CASE-M",
+    "name": "Frame Mid Tower",
+    "category": "case",
+    "price": 5100,
+    "stock": 12,
+    "specs": {
+      "forms": "ATX|mATX",
+      "max_gpu_mm": 320,
+      "max_cooler_mm": 165,
+      "gpu_slots": 4,
+      "psu_forms": "ATX",
+      "max_psu_mm": 180
+    },
+    "description": "Airflow desktop enclosure",
+    "source": "demo://catalog/v1/CASE-M"
+  },
+  {
+    "sku": "CASE-L",
+    "name": "Frame Full Tower",
+    "category": "case",
+    "price": 8500,
+    "stock": 12,
+    "specs": {
+      "forms": "ATX|mATX",
+      "max_gpu_mm": 370,
+      "max_cooler_mm": 180,
+      "gpu_slots": 5,
+      "psu_forms": "ATX",
+      "max_psu_mm": 200
+    },
+    "description": "Airflow desktop enclosure",
+    "source": "demo://catalog/v1/CASE-L"
+  },
+  {
+    "sku": "COOL-S",
+    "name": "Breeze 120",
+    "category": "cooler",
+    "price": 1900,
+    "stock": 12,
+    "specs": {
+      "sockets": "AM5|LGA1700",
+      "height_mm": 135,
+      "capacity_w": 95
+    },
+    "description": "Air CPU cooler",
+    "source": "demo://catalog/v1/COOL-S"
+  },
+  {
+    "sku": "COOL-M",
+    "name": "Breeze Tower",
+    "category": "cooler",
+    "price": 3900,
+    "stock": 12,
+    "specs": {
+      "sockets": "AM5|LGA1700",
+      "height_mm": 155,
+      "capacity_w": 150
+    },
+    "description": "Air CPU cooler",
+    "source": "demo://catalog/v1/COOL-M"
+  },
+  {
+    "sku": "COOL-L",
+    "name": "Breeze Pro",
+    "category": "cooler",
+    "price": 6500,
+    "stock": 12,
+    "specs": {
+      "sockets": "AM5|LGA1700",
+      "height_mm": 170,
+      "capacity_w": 220
+    },
+    "description": "Air CPU cooler",
+    "source": "demo://catalog/v1/COOL-L"
+  },
+  {
+    "sku": "SSD-1",
+    "name": "Flash 1TB NVMe",
+    "category": "storage",
+    "price": 4500,
+    "stock": 12,
+    "specs": {
+      "interface": "NVME",
+      "capacity_gb": 1000
+    },
+    "description": "Solid-state drive",
+    "source": "demo://catalog/v1/SSD-1"
+  },
+  {
+    "sku": "SSD-2",
+    "name": "Flash 2TB NVMe",
+    "category": "storage",
+    "price": 8500,
+    "stock": 12,
+    "specs": {
+      "interface": "NVME",
+      "capacity_gb": 2000
+    },
+    "description": "Solid-state drive",
+    "source": "demo://catalog/v1/SSD-2"
+  },
+  {
+    "sku": "SSD-S",
+    "name": "Flash 1TB SATA",
+    "category": "storage",
+    "price": 3800,
+    "stock": 12,
+    "specs": {
+      "interface": "SATA",
+      "capacity_gb": 1000
+    },
+    "description": "Solid-state drive",
+    "source": "demo://catalog/v1/SSD-S"
+  }
+]

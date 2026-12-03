@@ -1,0 +1,7 @@
+fastapi>=0.115,<1
+uvicorn[standard]>=0.34,<1
+pydantic>=2.10,<3
+langgraph>=0.6,<2
+neo4j>=5.28,<6
+openai>=1.75,<3
+prometheus-client>=0.21,<1
