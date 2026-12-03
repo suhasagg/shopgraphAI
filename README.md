@@ -34,6 +34,16 @@ flowchart TD
     S2 --> R
     S2 --> C
     E -->|Verified response| UI
+    classDef gateway fill:#e2e8f0,stroke:#64748b,color:#0f172a
+    classDef planner fill:#ede9fe,stroke:#7c3aed,color:#312e81
+    classDef retrieval fill:#dbeafe,stroke:#2563eb,color:#172554
+    classDef validation fill:#dcfce7,stroke:#16a34a,color:#14532d
+    classDef evalnode fill:#fef3c7,stroke:#d97706,color:#78350f
+    class UI,API gateway
+    class S,S2 planner
+    class R,X,G,F,J,B retrieval
+    class C,P,V validation
+    class E evalnode
 ```
 
 The two specialist subgraphs run in parallel with isolated input/output mappings. `add_edge(["search_agent", "compatibility_agent"], "synthesizer")` is a barrier: both workers finish before synthesis. The evaluator revalidates returned products and bundles; errors fail closed. A no-match search may broaden once with a visible warning. There is no unbounded autonomous loop.
@@ -54,6 +64,96 @@ flowchart LR
 Nodes: `Product`, `Attribute`, `Category`. Relations: `HAS_ATTRIBUTE`, `IN_CATEGORY`, `PAIR_RULES_PASS`. A pair edge only means all modeled pair rules passed; it does not establish whole-build compatibility. Graph facts are traceable to the synthetic catalog source URI. Full-text and vector ranked lists are fused by reciprocal rank; graph expansion adds shared attribute and pair-rule neighbors. Candidate graph paths are not themselves proof of compatibility. The rule engine validates recommendations independently.
 
 GraphRAG generation is deterministic and evidence-grounded: the optional LLM extracts intent, embeddings provide semantic seeds, and server-side synthesis renders catalog facts and rule results. This intentionally avoids uncontrolled LLM-generated specification claims. No LLM-generated Cypher is executed.
+
+## Visual walkthrough
+
+### PC compatibility graph
+
+The following conceptual view shows the relationships checked while constructing a PC build. Shared attributes provide retrieval evidence; the rule engine separately verifies socket, memory, clearance, power and other modeled constraints. The PC Build node represents an assembled configuration, not an additional Neo4j schema label.
+
+```mermaid
+flowchart LR
+    CPU["CPU"] -->|HAS_ATTRIBUTE| S["AM5 socket"]
+    MB["Motherboard"] -->|HAS_ATTRIBUTE| S
+    MB -->|HAS_ATTRIBUTE| M["DDR5 standard"]
+    RAM["DDR5 RAM"] -->|HAS_ATTRIBUTE| M
+    CPU ---|Socket fit| COOL["CPU cooler"]
+    CPU ---|Socket fit| MB
+    MB ---|Memory support| RAM
+    COOL ---|Height clearance| CASE["Case"]
+    GPU["Graphics card"] ---|Length clearance| CASE
+    PSU["Power supply"] ---|Power requirements| GPU
+    MB --> BUILD["PC build"]
+    CPU --> BUILD
+    RAM --> BUILD
+    COOL --> BUILD
+    GPU --> BUILD
+    PSU --> BUILD
+    CASE --> BUILD
+    SSD["Storage"] --> BUILD
+    classDef product fill:#dbeafe,stroke:#2563eb,color:#172554
+    classDef attribute fill:#ede9fe,stroke:#7c3aed,color:#312e81
+    classDef config fill:#dcfce7,stroke:#16a34a,color:#14532d
+    class CPU,MB,RAM,COOL,CASE,GPU,PSU,SSD product
+    class S,M attribute
+    class BUILD config
+```
+
+### Shopping experience: compatible PC under ₹85,000
+
+Illustrative output from the original bundle solver run on the synthetic catalog. Prices are demo data, not live retail offers.
+
+```mermaid
+pie showData
+    title Budget allocation (INR)
+    "Selected components" : 64400
+    "Remaining budget" : 20600
+```
+
+| Component | Demo product | Price (INR) |
+|---|---|---:|
+| Processor | Aster A5 | 14,000 |
+| Motherboard | Aster B650 Compact | 11,500 |
+| Memory | Orbit 16GB DDR5 | 4,600 |
+| Graphics card | Nova 8GB | 22,000 |
+| Power supply | Pulse 450W | 3,200 |
+| Case | Frame Compact | 3,400 |
+| Cooler | Breeze 120 | 1,900 |
+| Storage | Flash 1TB SATA | 3,800 |
+| **Total** | **27 modeled compatibility checks passed in the original example** | **64,400** |
+| **Remaining** | **24.2% of budget** | **20,600** |
+
+```mermaid
+flowchart LR
+    Q["Build a gaming PC under INR 85,000"] --> RET["Retrieve product candidates"]
+    RET --> RULE["Check modeled compatibility constraints"]
+    RULE --> OPT["Optimize total price"]
+    OPT --> VAL["Revalidate complete configuration"]
+    VAL --> OUT["INR 64,400 demo build"]
+    OUT --> SAVE["INR 20,600 remaining"]
+    classDef success fill:#dcfce7,stroke:#16a34a,color:#14532d
+    class OUT,SAVE success
+```
+
+### Validation dashboard
+
+Historical generation-time checks, not a claim of current CI status or live deployment certification.
+
+```mermaid
+flowchart TB
+    V["Generation-time verification"] --> CORE["19 of 19 core tests passed"]
+    V --> DATA["27 synthetic catalog products"]
+    V --> PY["Python compilation passed"]
+    V --> JS["JavaScript syntax check passed"]
+    V --> INT["Workflow/API module skipped"]
+    INT --> EXT["Live Neo4j, OpenAI, Docker and browser integration unverified"]
+    classDef passed fill:#dcfce7,stroke:#16a34a,color:#14532d
+    classDef info fill:#dbeafe,stroke:#2563eb,color:#172554
+    classDef pending fill:#fef3c7,stroke:#d97706,color:#78350f
+    class CORE,PY,JS passed
+    class DATA info
+    class INT,EXT pending
+```
 
 ## Quick start: Neo4j + Docker
 
